@@ -1,5 +1,16 @@
 # Changelog
 
+## [6.8.0](https://github.com/recurly/recurly-client-java/tree/6.8.0) (2026-12-09)
+
+[Full Changelog](https://github.com/recurly/recurly-client-java/compare/6.7.0...6.8.0)
+
+
+**Merged Pull Requests**
+
+- Generated Latest Changes for v2021-02-25 [#349](https://github.com/recurly/recurly-client-java/pull/349) ([recurly-integrations](https://github.com/recurly-integrations))
+
+
+
 ## [6.7.0](https://github.com/recurly/recurly-client-java/tree/6.7.0) (2026-10-30)
 
 [Full Changelog](https://github.com/recurly/recurly-client-java/compare/6.6.0...6.7.0)
