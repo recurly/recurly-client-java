@@ -38,7 +38,12 @@ public class RecoveryBillingInfoCreate extends Request {
   @Expose
   private String firstName;
 
-  /** An identifier for a specific payment gateway. */
+  /**
+   * Required unless `number` is supplied — a full PAN is not constrained to a specific gateway, so
+   * `gateway_code` is optional in that case. Depending on dunning campaign configuration,
+   * `gateway_code` may be required even when `number` is supplied, since the recovery transaction
+   * is attributed to a specific gateway.
+   */
   @SerializedName("gateway_code")
   @Expose
   private String gatewayCode;
@@ -53,9 +58,14 @@ public class RecoveryBillingInfoCreate extends Request {
   @Expose
   private String lastName;
 
+  /** Required when `number` is supplied. */
+  @SerializedName("month")
+  @Expose
+  private String month;
+
   /**
    * Network transaction ID from the previous customer-in-session subscription signup or billing
-   * info storage.
+   * info storage. Required when `number` is supplied.
    *
    * <p>- 10-15 alphanumeric characters for Mastercard - 14-15 alphanumeric for Visa - 15 digits for
    * all other brands - 16 alphanumeric characters for Cartes Bancaires, which are processed as Visa
@@ -66,8 +76,16 @@ public class RecoveryBillingInfoCreate extends Request {
   private String networkTransactionId;
 
   /**
+   * Full card number (PAN). Spaces and dashes are accepted. When supplied, `month`, `year` and
+   * `network_transaction_id` are required, and `payment_method` is not accepted.
+   */
+  @SerializedName("number")
+  @Expose
+  private String number;
+
+  /**
    * Array of Payment Gateway References, each a reference to a third-party gateway object of
-   * varying types.
+   * varying types. Cannot be combined with `number`.
    */
   @SerializedName("payment_gateway_references")
   @Expose
@@ -76,7 +94,7 @@ public class RecoveryBillingInfoCreate extends Request {
   /**
    * Merchant-supplied fallback payment method metadata. Recurly's own gateway-token lookup is
    * authoritative and will override any of these fields it can determine itself; these fields are
-   * only used to fill gaps when that lookup is unavailable.
+   * only used to fill gaps when that lookup is unavailable. Not accepted when `number` is supplied.
    */
   @SerializedName("payment_method")
   @Expose
@@ -99,6 +117,11 @@ public class RecoveryBillingInfoCreate extends Request {
   @SerializedName("transactions")
   @Expose
   private List<RecoveryTransactionCreate> transactions;
+
+  /** Required when `number` is supplied. */
+  @SerializedName("year")
+  @Expose
+  private String year;
 
   public RecoveryAddress getAddress() {
     return this.address;
@@ -158,13 +181,21 @@ public class RecoveryBillingInfoCreate extends Request {
     this.firstName = firstName;
   }
 
-  /** An identifier for a specific payment gateway. */
+  /**
+   * Required unless `number` is supplied — a full PAN is not constrained to a specific gateway, so
+   * `gateway_code` is optional in that case. Depending on dunning campaign configuration,
+   * `gateway_code` may be required even when `number` is supplied, since the recovery transaction
+   * is attributed to a specific gateway.
+   */
   public String getGatewayCode() {
     return this.gatewayCode;
   }
 
   /**
-   * @param gatewayCode An identifier for a specific payment gateway.
+   * @param gatewayCode Required unless `number` is supplied — a full PAN is not constrained to a
+   *     specific gateway, so `gateway_code` is optional in that case. Depending on dunning campaign
+   *     configuration, `gateway_code` may be required even when `number` is supplied, since the
+   *     recovery transaction is attributed to a specific gateway.
    */
   public void setGatewayCode(final String gatewayCode) {
     this.gatewayCode = gatewayCode;
@@ -195,9 +226,21 @@ public class RecoveryBillingInfoCreate extends Request {
     this.lastName = lastName;
   }
 
+  /** Required when `number` is supplied. */
+  public String getMonth() {
+    return this.month;
+  }
+
+  /**
+   * @param month Required when `number` is supplied.
+   */
+  public void setMonth(final String month) {
+    this.month = month;
+  }
+
   /**
    * Network transaction ID from the previous customer-in-session subscription signup or billing
-   * info storage.
+   * info storage. Required when `number` is supplied.
    *
    * <p>- 10-15 alphanumeric characters for Mastercard - 14-15 alphanumeric for Visa - 15 digits for
    * all other brands - 16 alphanumeric characters for Cartes Bancaires, which are processed as Visa
@@ -209,7 +252,7 @@ public class RecoveryBillingInfoCreate extends Request {
 
   /**
    * @param networkTransactionId Network transaction ID from the previous customer-in-session
-   *     subscription signup or billing info storage.
+   *     subscription signup or billing info storage. Required when `number` is supplied.
    *     <p>- 10-15 alphanumeric characters for Mastercard - 14-15 alphanumeric for Visa - 15 digits
    *     for all other brands - 16 alphanumeric characters for Cartes Bancaires, which are processed
    *     as Visa or Mastercard
@@ -219,8 +262,24 @@ public class RecoveryBillingInfoCreate extends Request {
   }
 
   /**
+   * Full card number (PAN). Spaces and dashes are accepted. When supplied, `month`, `year` and
+   * `network_transaction_id` are required, and `payment_method` is not accepted.
+   */
+  public String getNumber() {
+    return this.number;
+  }
+
+  /**
+   * @param number Full card number (PAN). Spaces and dashes are accepted. When supplied, `month`,
+   *     `year` and `network_transaction_id` are required, and `payment_method` is not accepted.
+   */
+  public void setNumber(final String number) {
+    this.number = number;
+  }
+
+  /**
    * Array of Payment Gateway References, each a reference to a third-party gateway object of
-   * varying types.
+   * varying types. Cannot be combined with `number`.
    */
   public List<PaymentGatewayReferences> getPaymentGatewayReferences() {
     return this.paymentGatewayReferences;
@@ -228,7 +287,7 @@ public class RecoveryBillingInfoCreate extends Request {
 
   /**
    * @param paymentGatewayReferences Array of Payment Gateway References, each a reference to a
-   *     third-party gateway object of varying types.
+   *     third-party gateway object of varying types. Cannot be combined with `number`.
    */
   public void setPaymentGatewayReferences(
       final List<PaymentGatewayReferences> paymentGatewayReferences) {
@@ -238,7 +297,7 @@ public class RecoveryBillingInfoCreate extends Request {
   /**
    * Merchant-supplied fallback payment method metadata. Recurly's own gateway-token lookup is
    * authoritative and will override any of these fields it can determine itself; these fields are
-   * only used to fill gaps when that lookup is unavailable.
+   * only used to fill gaps when that lookup is unavailable. Not accepted when `number` is supplied.
    */
   public RecoveryPaymentMethodCreate getPaymentMethod() {
     return this.paymentMethod;
@@ -248,6 +307,7 @@ public class RecoveryBillingInfoCreate extends Request {
    * @param paymentMethod Merchant-supplied fallback payment method metadata. Recurly's own
    *     gateway-token lookup is authoritative and will override any of these fields it can
    *     determine itself; these fields are only used to fill gaps when that lookup is unavailable.
+   *     Not accepted when `number` is supplied.
    */
   public void setPaymentMethod(final RecoveryPaymentMethodCreate paymentMethod) {
     this.paymentMethod = paymentMethod;
@@ -289,5 +349,17 @@ public class RecoveryBillingInfoCreate extends Request {
    */
   public void setTransactions(final List<RecoveryTransactionCreate> transactions) {
     this.transactions = transactions;
+  }
+
+  /** Required when `number` is supplied. */
+  public String getYear() {
+    return this.year;
+  }
+
+  /**
+   * @param year Required when `number` is supplied.
+   */
+  public void setYear(final String year) {
+    this.year = year;
   }
 }

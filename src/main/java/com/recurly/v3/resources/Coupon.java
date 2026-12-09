@@ -62,6 +62,20 @@ public class Coupon extends Resource {
   @Expose
   private CouponDiscount discount;
 
+  /** How the discount applies over the life of a redemption. */
+  @SerializedName("discount_application_mode")
+  @Expose
+  private Constants.DiscountApplicationMode discountApplicationMode;
+
+  /**
+   * Number of discount periods for draw-down application mode with a time-limited duration.
+   * Required when discount_application_mode is draw_down and the duration is temporal. Minimum 1,
+   * maximum 9999.
+   */
+  @SerializedName("discount_periods")
+  @Expose
+  private Integer discountPeriods;
+
   /**
    * - "single_use" coupons applies to the first invoice only. - "temporal" coupons will apply to
    * invoices for the duration determined by the `temporal_unit` and `temporal_amount` attributes.
@@ -324,6 +338,37 @@ public class Coupon extends Resource {
    */
   public void setDiscount(final CouponDiscount discount) {
     this.discount = discount;
+  }
+
+  /** How the discount applies over the life of a redemption. */
+  public Constants.DiscountApplicationMode getDiscountApplicationMode() {
+    return this.discountApplicationMode;
+  }
+
+  /**
+   * @param discountApplicationMode How the discount applies over the life of a redemption.
+   */
+  public void setDiscountApplicationMode(
+      final Constants.DiscountApplicationMode discountApplicationMode) {
+    this.discountApplicationMode = discountApplicationMode;
+  }
+
+  /**
+   * Number of discount periods for draw-down application mode with a time-limited duration.
+   * Required when discount_application_mode is draw_down and the duration is temporal. Minimum 1,
+   * maximum 9999.
+   */
+  public Integer getDiscountPeriods() {
+    return this.discountPeriods;
+  }
+
+  /**
+   * @param discountPeriods Number of discount periods for draw-down application mode with a
+   *     time-limited duration. Required when discount_application_mode is draw_down and the
+   *     duration is temporal. Minimum 1, maximum 9999.
+   */
+  public void setDiscountPeriods(final Integer discountPeriods) {
+    this.discountPeriods = discountPeriods;
   }
 
   /**

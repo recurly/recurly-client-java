@@ -6905,7 +6905,7 @@ endpoint to obtain only the newly generated `UniqueCouponCodes`.
    * Fetch a dunning campaign
    *
    * @see <a href="https://developers.recurly.com/api/v2021-02-25#operation/get_dunning_campaign">get_dunning_campaign api documentation</a>
-   * @param dunningCampaignId Dunning Campaign ID, e.g. `e28zov4fw0v2`.
+   * @param dunningCampaignId Dunning Campaign ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For code use prefix `code-`, e.g. `code-bob`.
      * @return Settings for a dunning campaign.
    */
   public DunningCampaign getDunningCampaign(String dunningCampaignId) {
@@ -6921,7 +6921,7 @@ endpoint to obtain only the newly generated `UniqueCouponCodes`.
    * Fetch a dunning campaign
    *
    * @see <a href="https://developers.recurly.com/api/v2021-02-25#operation/get_dunning_campaign">get_dunning_campaign api documentation</a>
-   * @param dunningCampaignId Dunning Campaign ID, e.g. `e28zov4fw0v2`.
+   * @param dunningCampaignId Dunning Campaign ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For code use prefix `code-`, e.g. `code-bob`.
    * @param options The {@link RequestOptions} for this request.
      * @return Settings for a dunning campaign.
    */
@@ -6938,7 +6938,7 @@ endpoint to obtain only the newly generated `UniqueCouponCodes`.
    * Update a dunning campaign
    *
    * @see <a href="https://developers.recurly.com/api/v2021-02-25#operation/update_dunning_campaign">update_dunning_campaign api documentation</a>
-   * @param dunningCampaignId Dunning Campaign ID, e.g. `e28zov4fw0v2`.
+   * @param dunningCampaignId Dunning Campaign ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For code use prefix `code-`, e.g. `code-bob`.
    * @param body The body of the request.
      * @return The updated dunning campaign.
    */
@@ -6955,7 +6955,7 @@ endpoint to obtain only the newly generated `UniqueCouponCodes`.
    * Update a dunning campaign
    *
    * @see <a href="https://developers.recurly.com/api/v2021-02-25#operation/update_dunning_campaign">update_dunning_campaign api documentation</a>
-   * @param dunningCampaignId Dunning Campaign ID, e.g. `e28zov4fw0v2`.
+   * @param dunningCampaignId Dunning Campaign ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For code use prefix `code-`, e.g. `code-bob`.
    * @param body The body of the request.
    * @param options The {@link RequestOptions} for this request.
      * @return The updated dunning campaign.
@@ -6973,7 +6973,7 @@ endpoint to obtain only the newly generated `UniqueCouponCodes`.
    * Deactivate a dunning campaign
    *
    * @see <a href="https://developers.recurly.com/api/v2021-02-25#operation/deactivate_dunning_campaign">deactivate_dunning_campaign api documentation</a>
-   * @param dunningCampaignId Dunning Campaign ID, e.g. `e28zov4fw0v2`.
+   * @param dunningCampaignId Dunning Campaign ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For code use prefix `code-`, e.g. `code-bob`.
      * @return The deactivated dunning campaign.
    */
   public DunningCampaign deactivateDunningCampaign(String dunningCampaignId) {
@@ -6989,7 +6989,7 @@ endpoint to obtain only the newly generated `UniqueCouponCodes`.
    * Deactivate a dunning campaign
    *
    * @see <a href="https://developers.recurly.com/api/v2021-02-25#operation/deactivate_dunning_campaign">deactivate_dunning_campaign api documentation</a>
-   * @param dunningCampaignId Dunning Campaign ID, e.g. `e28zov4fw0v2`.
+   * @param dunningCampaignId Dunning Campaign ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For code use prefix `code-`, e.g. `code-bob`.
    * @param options The {@link RequestOptions} for this request.
      * @return The deactivated dunning campaign.
    */
@@ -7035,7 +7035,7 @@ endpoint to obtain only the newly generated `UniqueCouponCodes`.
    * Assign a dunning campaign to multiple plans
    *
    * @see <a href="https://developers.recurly.com/api/v2021-02-25#operation/put_dunning_campaign_bulk_update">put_dunning_campaign_bulk_update api documentation</a>
-   * @param dunningCampaignId Dunning Campaign ID, e.g. `e28zov4fw0v2`.
+   * @param dunningCampaignId Dunning Campaign ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For code use prefix `code-`, e.g. `code-bob`.
    * @param body The body of the request.
      * @return A list of updated plans.
    */
@@ -7052,7 +7052,7 @@ endpoint to obtain only the newly generated `UniqueCouponCodes`.
    * Assign a dunning campaign to multiple plans
    *
    * @see <a href="https://developers.recurly.com/api/v2021-02-25#operation/put_dunning_campaign_bulk_update">put_dunning_campaign_bulk_update api documentation</a>
-   * @param dunningCampaignId Dunning Campaign ID, e.g. `e28zov4fw0v2`.
+   * @param dunningCampaignId Dunning Campaign ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For code use prefix `code-`, e.g. `code-bob`.
    * @param body The body of the request.
    * @param options The {@link RequestOptions} for this request.
      * @return A list of updated plans.
