@@ -9,6 +9,7 @@ import java.util.function.Consumer;
 public class Pager<T extends Resource> implements Iterable<T> {
   public Pager(
       String path, HashMap<String, Object> queryParams, BaseClient client, Type parameterizedType) {
+    this.path = path;
     this.next = path;
     this.queryParams = queryParams;
     this.client = client;
@@ -28,6 +29,9 @@ public class Pager<T extends Resource> implements Iterable<T> {
   @Expose private List<T> data;
 
   private BaseClient client;
+
+  // The path of the list itself; "next" moves on as pages are fetched
+  private String path;
 
   private Type parameterizedType;
 
@@ -67,7 +71,7 @@ public class Pager<T extends Resource> implements Iterable<T> {
     HashMap<String, Object> firstParams = (HashMap<String, Object>)this.queryParams.clone();
     firstParams.put("limit", 1);
     Pager<T> pager =
-        this.client.makeRequest("GET", this.next, firstParams, this.parameterizedType);
+        this.client.makeRequest("GET", this.path, firstParams, this.parameterizedType);
     PagerIterator iterator = pager.iterator();
     if (iterator.hasNext()) {
       return (T)iterator.next();
@@ -77,7 +81,7 @@ public class Pager<T extends Resource> implements Iterable<T> {
   }
 
   public int getCount() {
-    return this.client.getRecordCount(this.next, this.queryParams);
+    return this.client.getRecordCount(this.path, this.queryParams);
   }
 
   public void getNextPage() {

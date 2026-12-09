@@ -121,6 +121,31 @@ public class PagerTest {
     assertEquals("Resource First Item", resource.getMyString());
   }
 
+  @Test
+  public void testCountAndFirstAfterIteration() throws IOException {
+    final HttpAdapter mockAdapter = mock(HttpAdapter.class);
+    final Map<String, String> headers = new HashMap<>();
+    headers.put("recurly-total-records", "5");
+    when(mockAdapter.execute(eq("GET"), any(), any(), any()))
+        .thenReturn(jsonResponse(200, getResourceFirstPageJson("/next")))
+        .thenReturn(jsonResponse(200, getResourceSecondPageJson()))
+        .thenReturn(jsonResponse(200, getResourceFirstItemJson()));
+    when(mockAdapter.execute(eq("HEAD"), any(), any(), any()))
+        .thenReturn(new HttpResponse(200, headers, new byte[0]));
+
+    final MockClient client = mockClientWith(mockAdapter);
+    final Pager<MyResource> pager = client.listResources(null);
+    for (MyResource res : pager) {
+      assertNotNull(res.getMyString());
+    }
+
+    assertEquals(5, pager.getCount());
+    assertEquals("Resource First Item", pager.getFirst().getMyString());
+
+    verify(mockAdapter).execute(eq("HEAD"), endsWith("/resources"), any(), any());
+    verify(mockAdapter).execute(eq("GET"), endsWith("/resources?limit=1"), any(), any());
+  }
+
   private String getResourceFirstPageJson(final String next) {
     return ""
         + "{"
