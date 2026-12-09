@@ -24,6 +24,15 @@ public class CouponRedemptionMini extends Resource {
   private ZonedDateTime createdAt;
 
   /**
+   * The end of the current discount period for a draw_down application mode coupon with a
+   * time-limited duration. Null when the coupon does not use the draw_down application mode with a
+   * time-limited duration.
+   */
+  @SerializedName("discount_period_ends_at")
+  @Expose
+  private ZonedDateTime discountPeriodEndsAt;
+
+  /**
    * The amount that was discounted upon the application of the coupon, formatted with the currency.
    */
   @SerializedName("discounted")
@@ -39,6 +48,15 @@ public class CouponRedemptionMini extends Resource {
   @SerializedName("object")
   @Expose
   private String object;
+
+  /**
+   * The remaining discount budget of a draw_down application mode coupon, formatted with the
+   * currency. Null when the coupon does not use the draw_down application mode or its budget resets
+   * each billing period.
+   */
+  @SerializedName("remaining_discount")
+  @Expose
+  private BigDecimal remainingDiscount;
 
   @SerializedName("remaining_duration")
   @Expose
@@ -70,6 +88,24 @@ public class CouponRedemptionMini extends Resource {
    */
   public void setCreatedAt(final ZonedDateTime createdAt) {
     this.createdAt = createdAt;
+  }
+
+  /**
+   * The end of the current discount period for a draw_down application mode coupon with a
+   * time-limited duration. Null when the coupon does not use the draw_down application mode with a
+   * time-limited duration.
+   */
+  public ZonedDateTime getDiscountPeriodEndsAt() {
+    return this.discountPeriodEndsAt;
+  }
+
+  /**
+   * @param discountPeriodEndsAt The end of the current discount period for a draw_down application
+   *     mode coupon with a time-limited duration. Null when the coupon does not use the draw_down
+   *     application mode with a time-limited duration.
+   */
+  public void setDiscountPeriodEndsAt(final ZonedDateTime discountPeriodEndsAt) {
+    this.discountPeriodEndsAt = discountPeriodEndsAt;
   }
 
   /**
@@ -109,6 +145,24 @@ public class CouponRedemptionMini extends Resource {
    */
   public void setObject(final String object) {
     this.object = object;
+  }
+
+  /**
+   * The remaining discount budget of a draw_down application mode coupon, formatted with the
+   * currency. Null when the coupon does not use the draw_down application mode or its budget resets
+   * each billing period.
+   */
+  public BigDecimal getRemainingDiscount() {
+    return this.remainingDiscount;
+  }
+
+  /**
+   * @param remainingDiscount The remaining discount budget of a draw_down application mode coupon,
+   *     formatted with the currency. Null when the coupon does not use the draw_down application
+   *     mode or its budget resets each billing period.
+   */
+  public void setRemainingDiscount(final BigDecimal remainingDiscount) {
+    this.remainingDiscount = remainingDiscount;
   }
 
   public CouponRedemptionRemainingDuration getRemainingDuration() {

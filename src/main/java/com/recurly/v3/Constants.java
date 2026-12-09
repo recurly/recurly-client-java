@@ -625,6 +625,17 @@ public class Constants {
     
     };
   
+    public enum DiscountApplicationMode {
+      UNDEFINED,
+    
+      @SerializedName("full_amount")
+      FULL_AMOUNT,
+    
+      @SerializedName("draw_down")
+      DRAW_DOWN,
+    
+    };
+  
     public enum AddOnSource {
       UNDEFINED,
     

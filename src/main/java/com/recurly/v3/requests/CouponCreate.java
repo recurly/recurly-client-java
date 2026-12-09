@@ -58,12 +58,26 @@ public class CouponCreate extends Request {
   @Expose
   private List<CouponPricing> currencies;
 
+  /** How the discount applies over the life of a redemption. Immutable after creation. */
+  @SerializedName("discount_application_mode")
+  @Expose
+  private Constants.DiscountApplicationMode discountApplicationMode;
+
   /**
    * The percent of the price discounted by the coupon. Required if `discount_type` is `percent`.
    */
   @SerializedName("discount_percent")
   @Expose
   private Integer discountPercent;
+
+  /**
+   * Number of discount periods for draw-down application mode with a time-limited duration.
+   * Required when discount_application_mode is draw_down and the duration is temporal. Minimum 1,
+   * maximum 9999. Immutable after creation.
+   */
+  @SerializedName("discount_periods")
+  @Expose
+  private Integer discountPeriods;
 
   /** The type of discount provided by the coupon (how the amount discounted is calculated) */
   @SerializedName("discount_type")
@@ -304,6 +318,20 @@ public class CouponCreate extends Request {
     this.currencies = currencies;
   }
 
+  /** How the discount applies over the life of a redemption. Immutable after creation. */
+  public Constants.DiscountApplicationMode getDiscountApplicationMode() {
+    return this.discountApplicationMode;
+  }
+
+  /**
+   * @param discountApplicationMode How the discount applies over the life of a redemption.
+   *     Immutable after creation.
+   */
+  public void setDiscountApplicationMode(
+      final Constants.DiscountApplicationMode discountApplicationMode) {
+    this.discountApplicationMode = discountApplicationMode;
+  }
+
   /**
    * The percent of the price discounted by the coupon. Required if `discount_type` is `percent`.
    */
@@ -317,6 +345,24 @@ public class CouponCreate extends Request {
    */
   public void setDiscountPercent(final Integer discountPercent) {
     this.discountPercent = discountPercent;
+  }
+
+  /**
+   * Number of discount periods for draw-down application mode with a time-limited duration.
+   * Required when discount_application_mode is draw_down and the duration is temporal. Minimum 1,
+   * maximum 9999. Immutable after creation.
+   */
+  public Integer getDiscountPeriods() {
+    return this.discountPeriods;
+  }
+
+  /**
+   * @param discountPeriods Number of discount periods for draw-down application mode with a
+   *     time-limited duration. Required when discount_application_mode is draw_down and the
+   *     duration is temporal. Minimum 1, maximum 9999. Immutable after creation.
+   */
+  public void setDiscountPeriods(final Integer discountPeriods) {
+    this.discountPeriods = discountPeriods;
   }
 
   /** The type of discount provided by the coupon (how the amount discounted is calculated) */
